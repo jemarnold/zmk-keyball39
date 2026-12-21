@@ -156,17 +156,17 @@
             bindings = <&spaced_equal>, <&spaced_equality>, <&spaced_unequal>;
         };
         /* plain/shifted pairs: selected by a shift mod-morph at key-down */
-        dt_lt_lte: tap_dance_lt_spaced_lte {
+        dt_lt_lte: tap_dance_lt_lte {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&kp LESS_THAN>, <&spaced_lte>;
+            bindings = <&kp LESS_THAN>, <&lte>;
         };
-        dt_gt_gte: tap_dance_gt_spaced_gte {
+        dt_gt_gte: tap_dance_gt_gte {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&kp GREATER_THAN>, <&spaced_gte>;
+            bindings = <&kp GREATER_THAN>, <&gte>;
         };
         dt_minus: tap_dance_minus_endash_emdash {
             compatible = "zmk,behavior-tap-dance";
@@ -263,17 +263,17 @@
         };
 
         /* Comparison operators */
-        spaced_lte: spaced_less_than_equal_to {   /* " <= " */
+        lte: less_than_equal_to {                 /* "<=" */
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_release &kp LSHIFT &kp RSHIFT
-                        &macro_tap &kp SPACE &kp LESS_THAN &kp EQUAL &kp SPACE>;
+                        &macro_tap &kp LESS_THAN &kp EQUAL>;
         };
-        spaced_gte: spaced_greater_than_equal_to { /* " >= " */
+        gte: greater_than_equal_to {              /* ">=" */
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_release &kp LSHIFT &kp RSHIFT
-                        &macro_tap &kp SPACE &kp GREATER_THAN &kp EQUAL &kp SPACE>;
+                        &macro_tap &kp GREATER_THAN &kp EQUAL>;
         };
         spaced_equality: spaced_equality {        /* " == " */
             compatible = "zmk,behavior-macro";
