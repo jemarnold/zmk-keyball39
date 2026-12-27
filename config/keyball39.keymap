@@ -93,14 +93,14 @@
 /* Pad with a space either side */
 #define SPACED(...) &kp SPACE __VA_ARGS__ &kp SPACE
 
-/* Windows Alt codes (NumLock must be ON): 0150 = en-dash, 0151 = em-dash */
-#define ALT_015(DIGIT) \
+/* Windows Alt codes 0nnn (NumLock must be ON): ALT_CODE(1, 5, 0) = Alt+0150 = en-dash */
+#define ALT_CODE(D1, D2, D3) \
     &macro_press &kp LALT \
-    &macro_tap &kp KP_N0 &kp KP_N1 &kp KP_N5 &kp DIGIT \
+    &macro_tap &kp KP_N0 &kp KP_N##D1 &kp KP_N##D2 &kp KP_N##D3 \
     &macro_release &kp LALT \
     &macro_tap
-#define EN_DASH ALT_015(KP_N0)
-#define EM_DASH ALT_015(KP_N1)
+#define EN_DASH ALT_CODE(1, 5, 0)
+#define EM_DASH ALT_CODE(1, 5, 1)
 
 /* Windows power menu: Win+X, U */
 #define POWER_MENU \
@@ -144,6 +144,9 @@
         TAP_DANCE(dt_equal_ops,    200, <&spaced_equal>,    <&spaced_equality>, <&spaced_unequal>)
         TAP_DANCE(dt_lt_lte,       200, <&kp LESS_THAN>,    <&lte>)
         TAP_DANCE(dt_gt_gte,       200, <&kp GREATER_THAN>, <&gte>)
+        TAP_DANCE(dt_plus,         200, <&kp PLUS>,         <&sym_plus_minus>)
+        TAP_DANCE(dt_asterisk,     200, <&kp ASTERISK>,     <&sym_mult>,       <&sym_middot>)
+        TAP_DANCE(dt_slash,        200, <&kp SLASH>,        <&sym_divide>)
         TAP_DANCE(dt_minus,        200, <&kp MINUS>,        <&endash>,          <&emdash>)
         TAP_DANCE(dt_spaced_minus, 200, <&spaced_minus>,    <&spaced_endash>,   <&spaced_emdash>)
         TAP_DANCE(dt_shutdown,     200, <&none>,            <&shutdown_win>)
@@ -195,6 +198,12 @@
         MACRO(spaced_asterisk, SPACED(&kp ASTERISK))                                 /* " * "    */
         MACRO(spaced_slash,    UNSHIFT SPACED(&kp SLASH))                            /* " / "    */
 
+        /* Maths symbols */
+        MACRO(sym_plus_minus,  UNSHIFT ALT_CODE(1, 7, 7))                            /* "±"      */
+        MACRO(sym_mult,        UNSHIFT ALT_CODE(2, 1, 5))                            /* "×"      */
+        MACRO(sym_middot,      UNSHIFT ALT_CODE(1, 8, 3))                            /* "·"      */
+        MACRO(sym_divide,      UNSHIFT ALT_CODE(2, 4, 7))                            /* "÷"      */
+
         /* Dashes */
         MACRO(endash,          UNSHIFT EN_DASH)                                      /* "–"      */
         MACRO(emdash,          UNSHIFT EM_DASH)                                      /* "—"      */
@@ -221,10 +230,10 @@
         MORPH(underscore_cmd,      &kp UNDERSCORE,       &kp LC(LS(P)))
 
         /* Maths operators: shift = spaced version */
-        MORPH(plus_spaced_plus,         &kp PLUS,     &spaced_plus)
+        MORPH(plus_spaced_plus,         &dt_plus,     &spaced_plus)
         MORPH(minus_spaced_minus,       &dt_minus,    &dt_spaced_minus)
-        MORPH(asterisk_spaced_asterisk, &kp ASTERISK, &spaced_asterisk)
-        MORPH(slash_spaced_slash,       &kp SLASH,    &spaced_slash)
+        MORPH(asterisk_spaced_asterisk, &dt_asterisk, &spaced_asterisk)
+        MORPH(slash_spaced_slash,       &dt_slash,    &spaced_slash)
         MORPH(equal_spaced_equal,       &kp EQUAL,    &spaced_equal)
     };
 
