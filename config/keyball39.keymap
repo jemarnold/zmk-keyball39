@@ -268,14 +268,14 @@
             >;
         };
 
-        /* FN_NUM - F-keys + numpad & spaced maths operators */
+        /* FN_NUM - F-keys + numpad & spaced maths operators; F24 = convert key for texter_shortcuts.ahk */
         FN_NUM {
             label = "FN_NUM";
             bindings = <
-&kp F1  &kp F2  &kp F3  &kp F4   &kp F5           &plus_spaced_plus    &kp N7  &kp N8  &kp N9  &minus_spaced_minus
-&kp F6  &kp F7  &kp F8  &kp F9   &kp F10          &equal_spaced_equal  &kp N4  &kp N5  &kp N6  &asterisk_spaced_asterisk
-&trans  &trans  &trans  &kp F11  &kp F12          &kp DOT              &kp N1  &kp N2  &kp N3  &slash_spaced_slash
-&trans  &trans  &trans  &trans   &trans   &trans  &trans               &kp N0                  &trans
+&kp F1   &kp F2  &kp F3  &kp F4   &kp F5           &plus_spaced_plus    &kp N7  &kp N8  &kp N9  &minus_spaced_minus
+&kp F6   &kp F7  &kp F8  &kp F9   &kp F10          &equal_spaced_equal  &kp N4  &kp N5  &kp N6  &asterisk_spaced_asterisk
+&kp F24  &trans  &trans  &kp F11  &kp F12          &kp DOT              &kp N1  &kp N2  &kp N3  &slash_spaced_slash
+&trans   &trans  &trans  &trans   &trans   &trans  &trans               &kp N0                  &trans
             >;
         };
 
